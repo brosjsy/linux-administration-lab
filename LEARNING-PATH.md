@@ -7,6 +7,17 @@
 | **L3 Admin** | Build and run services, automate | 13, 14, 17, 19, 20, 21, 22 | 21 to 30 | Run `ansible/site.yml` on both VMs, DNS + DHCP + Samba working |
 | **L4 Professional** | Secure, scale and recover | 18, 23, 24, 25 | 31 to 40 | Hardening score before/after, recovery drills, monitoring with alerts |
 
+## [Operations practice by role](lab/ops/README.md)
+
+After week 8, choose the exercises that match your target job. Keep a sanitized incident report for each completed exercise.
+
+| Session | Practice | Evidence |
+|---|---|---|
+| 9 | [26 Python](docs/26-python-operations.md) and [30 Git review](docs/30-git-ci.md) | A failing test, a fix and a revert |
+| 10 | [22 Docker](docs/22-containers.md) and [23 alerts](docs/23-monitoring.md) | Readiness failure compared with a stopped service |
+| 11 | [27 database restore](docs/27-postgresql-recovery.md) and [28 VM provisioning](docs/28-virtualization.md) | Verified rows and two boot journals |
+| 12 | [29 Kubernetes](docs/29-kubernetes.md) for cluster roles | Failed rollout events and recovered replicas |
+
 ## Certifications that match this path
 - Linux Foundation LFCS (Linux Foundation Certified System Administrator)
 - Red Hat RHCSA, then RHCE (Ansible)

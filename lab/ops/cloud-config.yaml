@@ -1,0 +1,23 @@
+#cloud-config
+write_files:
+  - path: /etc/linux-lab-role
+    permissions: '0644'
+    content: |
+      inventory-node
+  - path: /etc/systemd/system/linux-lab-inventory.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Write the lab guest inventory at boot
+      [Service]
+      Type=oneshot
+      DynamicUser=yes
+      ProtectSystem=strict
+      NoNewPrivileges=yes
+      ExecStart=/usr/bin/cat /etc/linux-lab-role
+      ExecStart=/usr/bin/uname -sr
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, linux-lab-inventory.service]

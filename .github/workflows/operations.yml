@@ -1,0 +1,28 @@
+name: Linux operations
+on:
+  push:
+    paths: ['lab/ops/**', 'tests/**', '.github/workflows/operations.yml']
+  pull_request:
+    paths: ['lab/ops/**', 'tests/**', '.github/workflows/operations.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check HTTP behavior and lab configuration
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ops"
+          "$RUNNER_TEMP/ops/bin/pip" install PyYAML==6.0.3
+          "$RUNNER_TEMP/ops/bin/python" -B -m unittest discover -s tests -v
+      - name: Check Bash scripts
+        run: shellcheck lab/ops/*.sh
+      - name: Exercise Docker readiness and Prometheus alert recovery
+        run: bash lab/ops/verify.sh
+      - name: Verify the PostgreSQL restore
+        run: bash lab/ops/restore.sh

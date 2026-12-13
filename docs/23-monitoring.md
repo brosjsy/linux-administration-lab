@@ -42,3 +42,46 @@ Example alert rule:
 2. Check the host (runbooks in [`runbooks/`](../runbooks/)).
 3. Fix or escalate with facts.
 4. Close the alert and the ticket with a short summary.
+
+## Practical drill | Two alerts for two different faults
+
+Work from `lab/ops` on the Docker host after [module 22](22-containers.md). Start with a healthy service. Prometheus discovers it by Compose service name, so it uses the internal port.
+
+```bash
+docker compose --profile monitoring up -d --build --wait
+prom="http://$(docker compose port prometheus 9090)"
+echo "$prom/alerts"
+query() { curl -fsSG "$prom/api/v1/query" --data-urlencode "query=$1" | python3 -m json.tool; }
+query 'up{job="linux-lab"}'
+query 'lab_ready'
+docker compose exec -T status touch /tmp/drain
+```
+
+Wait about 25 seconds for scraping, evaluation and the 15-second hold. Repeat both queries and run `query 'ALERTS{alertstate="firing"}'`. Inspect the [rules](../lab/ops/monitoring/alerts.yml).
+
+| Fault | up | lab_ready | Expected alert |
+|---|---|---|---|
+| Drain marker present | 1 | 0 | LabNotReady |
+| Target stopped | 0 | absent after a failed scrape | LabUnreachable |
+| Recovered | 1 | 1 | Neither |
+
+```bash
+docker compose exec -T status rm /tmp/drain
+# Confirm recovery before introducing the next fault.
+query 'lab_ready'
+docker compose stop status
+# After about 25 seconds, repeat the queries.
+query 'up{job="linux-lab"}'
+query 'ALERTS{alertstate="firing"}'
+docker compose start status
+# Wait for two scrape intervals and check again.
+query 'lab_ready'
+query 'ALERTS{alertstate="firing"}'
+docker compose --profile monitoring down -v
+```
+
+The final command removes this lab's temporary metrics volume. Capture the results first. If `up` stays zero, check the target under `/targets` and run `docker compose logs prometheus`. The rules evaluate locally. Sending notifications requires a separate Alertmanager setup.
+
+**Grafana extension** | In an existing local Grafana server running directly on the same host, add the printed Prometheus base URL as a data source. Graph `up{job="linux-lab"}` and `lab_ready` in separate time series panels. Annotate the two faults. A Grafana container has a different loopback interface.
+
+[Prometheus alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)

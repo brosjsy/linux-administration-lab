@@ -1,0 +1,15 @@
+groups:
+  - name: lab
+    rules:
+      - alert: LabNotReady
+        expr: lab_ready{job="linux-lab"} == 0
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: Service answers scrapes but cannot accept traffic
+      - alert: LabUnreachable
+        expr: up{job="linux-lab"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations:
+          summary: Prometheus cannot scrape the service
