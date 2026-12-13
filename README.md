@@ -7,6 +7,12 @@ Every module has commands, the reasoning behind them and a check; the lab also i
 **Lab environment:** Ubuntu Server 24.04 LTS and Rocky Linux 9 (VirtualBox / Vagrant, see `lab/Vagrantfile`)
 **Start here:** [LEARNING-PATH.md](LEARNING-PATH.md) | [scenarios/](scenarios/README.md) | [5,037-task library](tasks/README.md)
 
+## [Six company-inspired capstones](capstones/README.md)
+
+Practice on synthetic data in local labs. These independent exercises cover [Google availability](capstones/01-google.md), [SpaceX build logs](capstones/02-spacex.md), [Mercedes-Benz inventory](capstones/03-mercedes.md), [Sber support tickets](capstones/04-sber.md), [Wells Fargo access reviews](capstones/05-wells-fargo.md) and [Amazon dispatch](capstones/06-amazon.md).
+
+[Set up five databases](lab/databases/README.md) · [Install PostgreSQL on Ubuntu](lab/databases/postgres-host.md) · [Write an incident report](capstones/REPORT.md)
+
 ## [Linux operations portfolio](lab/ops/README.md)
 
 [Deploy a Docker service](docs/22-containers.md), [diagnose a 503 with Prometheus](docs/23-monitoring.md) and [verify a PostgreSQL restore](docs/27-postgresql-recovery.md). Follow the [role guide](lab/ops/README.md) for administrator and engineering tracks, prerequisites and an incident report template.
@@ -45,6 +51,7 @@ Every module has commands, the reasoning behind them and a check; the lab also i
 | 28 | L3 | [Virtualization and first boot](docs/28-virtualization.md) | KVM, libvirt, cloud-init, systemd |
 | 29 | L4 | [Kubernetes rollout and rollback](docs/29-kubernetes.md) | kind, kubectl, probes, events |
 | 30 | L3 | [Git change review and CI](docs/30-git-ci.md) | regression tests, diff, revert |
+| 31 | L3 | [Database setup and recovery](lab/databases/README.md) | SQLite, PostgreSQL, MySQL, Redis, MongoDB |
 
 Levels: **L1** beginner, **L2** junior admin / on-duty engineer, **L3** admin, **L4** professional.
 

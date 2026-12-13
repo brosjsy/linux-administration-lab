@@ -58,7 +58,7 @@ class Lab:
         if self.pause:
             print(f"Source container {cid[:12]} is live. In another terminal run:")
             print(f"docker exec -it {cid[:12]} {command}")
-            input("Finish read-only inspection, then press Enter to restore and clean up: ")
+            input("Finish lab inspection, then press Enter to restore and clean up: ")
 
     def backup(self, name, payload):
         require(bool(payload), "Empty backup")
@@ -118,7 +118,8 @@ class Lab:
             require(rows == b"101\tN1\tshipped\t3\n102\tS2\tpending\t2\n103\tN1\tshipped\t5\n",
                     "Dispatch rows incorrect")
             index = mysql(*client, db, "-e", "SHOW INDEX FROM orders WHERE Key_name='dispatch_idx'")
-            require(len(index.splitlines()) == 2, "Two-column index missing")
+            require([line.split(b"\t")[4] for line in index.splitlines()] == [b"warehouse", b"state"],
+                    "Unexpected dispatch index columns")
         print("PASS MySQL: dispatch, 3 restored orders and composite index")
 
     def redis(self):
@@ -166,10 +167,11 @@ class Lab:
               "--nsTo=recovered.*", data=dump.read_bytes())
         for db in ("inventory", "recovered"):
             verify = f"""const a=db.getSiblingDB('{db}').assets;
-                assert.eq(a.countDocuments(), 2);
-                assert.eq(a.findOne({{asset:'vm01'}}).patches, 0);
-                assert.eq(a.findOne({{asset:'vm02'}}).patches, 1);
-                assert(a.getIndexes().some(i => i.name === 'asset_1' && i.unique));"""
+                if (a.countDocuments({{}}) !== 2) throw Error('Wrong row count');
+                if (a.findOne({{asset:'vm01'}}).patches !== 0) throw Error('vm01 mismatch');
+                if (a.findOne({{asset:'vm02'}}).patches !== 1) throw Error('vm02 mismatch');
+                if (!a.getIndexes().some(i => i.name === 'asset_1' && i.unique))
+                    throw Error('Missing unique index');"""
             mongo("mongosh", "--quiet", "--eval", verify)
         print("PASS MongoDB: documents, patch counts and unique index restored")
 

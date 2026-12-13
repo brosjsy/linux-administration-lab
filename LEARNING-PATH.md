@@ -18,6 +18,17 @@ After week 8, choose the exercises that match your target job. Keep a sanitized 
 | 11 | [27 database restore](docs/27-postgresql-recovery.md) and [28 VM provisioning](docs/28-virtualization.md) | Verified rows and two boot journals |
 | 12 | [29 Kubernetes](docs/29-kubernetes.md) for cluster roles | Failed rollout events and recovered replicas |
 
+## Database administration and capstones
+
+Start with [module 31](lab/databases/README.md). On a small machine, run one database at a time. Complete the [six portfolio exercises](capstones/README.md) in pairs.
+
+| Session | Assignment | Evidence |
+|---|---|---|
+| 13 | SQLite and the Wells Fargo simulation, then SpaceX build logs | Access differences and a verified archive |
+| 14 | Native PostgreSQL, Mercedes-Benz inventory and Amazon dispatch | Permissions, rollback, restored rows and a query plan |
+| 15 | Sber duplicate handling and the MongoDB asset lab | TTL, RDB snapshot, restored documents and index |
+| 16 | Google availability exercise and portfolio review | Release decision, alert recovery and a sanitized report |
+
 ## Certifications that match this path
 - Linux Foundation LFCS (Linux Foundation Certified System Administrator)
 - Red Hat RHCSA, then RHCE (Ansible)
