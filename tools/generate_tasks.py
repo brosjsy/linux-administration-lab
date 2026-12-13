@@ -938,7 +938,7 @@ def main():
         json.dump(tasks, f, ensure_ascii=False, indent=1)
     fields = ["id", "level", "category", "distro", "task", "command", "explanation", "tags"]
     with open(f"{OUT}/tasks.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(fields)
         for t in tasks:
             w.writerow([t["id"], t["level"], t["category"], t["distro"], t["task"], t["command"], t["explanation"], " ".join(t["tags"])])
