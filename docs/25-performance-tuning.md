@@ -1,5 +1,7 @@
 # 25. Performance and resource limits
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/25.md) · [All 620 tasks](../workplace/README.md)
+
 Level: professional
 
 ## Find the bottleneck (USE method: Utilisation, Saturation, Errors)

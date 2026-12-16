@@ -1,5 +1,7 @@
 # 26. Python for Linux operations
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/26.md) · [All 620 tasks](../workplace/README.md)
+
 **Ticket** | The support team needs a repeatable health check. Learn how the Python service in [module 22](22-containers.md) turns a file on disk into an HTTP response and a monitoring signal.
 
 Run from the repository root with Python 3.10 or later. No container or external package is needed for this exercise.

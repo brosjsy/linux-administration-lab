@@ -1,5 +1,7 @@
 # 15. Bash scripting
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/15.md) · [All 620 tasks](../workplace/README.md)
+
 Rules I follow in `scripts/`:
 - `#!/usr/bin/env bash` and `set -euo pipefail`
 - quote variables, use functions, check required commands

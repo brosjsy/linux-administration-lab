@@ -1,5 +1,7 @@
 # 03. Permissions and ACLs
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/03.md) · [All 620 tasks](../workplace/README.md)
+
 ```bash
 ls -l file                       # -rwxr-x--- owner/group/others
 chmod 750 script.sh              # rwx r-x ---

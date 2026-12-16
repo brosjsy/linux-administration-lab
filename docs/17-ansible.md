@@ -1,5 +1,7 @@
 # 17. Ansible: managing many servers at once
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/17.md) · [All 620 tasks](../workplace/README.md)
+
 Level: intermediate to professional
 
 Ansible is the tool admins use to control tens or thousands of servers from one machine.

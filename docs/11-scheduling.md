@@ -1,5 +1,7 @@
 # 11. Scheduling
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/11.md) · [All 620 tasks](../workplace/README.md)
+
 ## cron
 ```bash
 crontab -e

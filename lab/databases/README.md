@@ -1,5 +1,7 @@
 # 31 | Set up and recover five types of database
 
+[20 workplace tasks with solutions and screenshots](../../workplace/cases/31.md) · [All 620 tasks](../../workplace/README.md)
+
 Start with SQLite if you have only Python. Use PostgreSQL to learn Linux service administration. Then compare a second SQL engine, a cache and a document store. All examples use synthetic data.
 
 | Engine | First lesson | Run and inspect | Practice assignment |

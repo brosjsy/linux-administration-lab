@@ -1,5 +1,7 @@
 # 16. Cron in practice: real scenarios
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/16.md) · [All 620 tasks](../workplace/README.md)
+
 Level: beginner to professional
 
 ## Syntax reminder

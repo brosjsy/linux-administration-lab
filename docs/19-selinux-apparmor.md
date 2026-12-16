@@ -1,5 +1,7 @@
 # 19. SELinux and AppArmor (mandatory access control)
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/19.md) · [All 620 tasks](../workplace/README.md)
+
 Level: advanced
 
 Even if a service is hacked, MAC limits what the process can touch.

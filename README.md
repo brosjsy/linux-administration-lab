@@ -7,6 +7,12 @@ Every module has commands, the reasoning behind them and a check; the lab also i
 **Lab environment:** Ubuntu Server 24.04 LTS and Rocky Linux 9 (VirtualBox / Vagrant, see `lab/Vagrantfile`)
 **Start here:** [LEARNING-PATH.md](LEARNING-PATH.md) | [scenarios/](scenarios/README.md) | [5,037-task library](tasks/README.md)
 
+## [620 workplace tasks with command solutions and screenshots](workplace/README.md)
+
+Each of the 31 modules includes 20 workplace tickets. Start with [file management](workplace/cases/01.md), [Docker operations](workplace/cases/22.md), [Kubernetes](workplace/cases/29.md) or [databases](workplace/cases/31.md). Each exercise links to its terminal screenshot and explains how to check the result.
+
+[Setup guide](workplace/README.md#setup) · [Screenshot gallery](workplace/screens/) · [Example HTTP 503 capture](workplace/screens/22-14.png)
+
 ## [Six company-inspired capstones](capstones/README.md)
 
 Practice on synthetic data in local labs. These independent exercises cover [Google availability](capstones/01-google.md), [SpaceX build logs](capstones/02-spacex.md), [Mercedes-Benz inventory](capstones/03-mercedes.md), [Sber support tickets](capstones/04-sber.md), [Wells Fargo access reviews](capstones/05-wells-fargo.md) and [Amazon dispatch](capstones/06-amazon.md).

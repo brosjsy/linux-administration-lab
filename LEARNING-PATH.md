@@ -1,5 +1,7 @@
 # Learning path: from beginner to professional
 
+[Practice all 31 modules](workplace/README.md) with 20 workplace assignments per module. Work through each set in order, then repeat five assignments without looking at the solution. Save one sanitized incident report per module.
+
 | Level | Goal | Modules | Scenarios | Proof of skill |
 |-------|------|---------|-----------|----------------|
 | **L1 Beginner** | Use the command line confidently | 01 to 05, 11 | 1 to 10 | Install a service, create users, schedule a job |

@@ -1,5 +1,7 @@
 # 14. Directory services
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/14.md) · [All 620 tasks](../workplace/README.md)
+
 ## Concepts
 - **LDAP**: central directory of users and groups.
 - **FreeIPA**: LDAP + Kerberos + DNS + sudo rules for Linux fleets.

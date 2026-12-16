@@ -1,5 +1,7 @@
 # 24. Boot process and recovery
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/24.md) · [All 620 tasks](../workplace/README.md)
+
 Level: advanced
 
 ## Boot order

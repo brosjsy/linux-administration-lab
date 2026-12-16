@@ -1,5 +1,7 @@
 # 18. Linux hardening
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/18.md) · [All 620 tasks](../workplace/README.md)
+
 Level: intermediate to professional. Based on the ideas of CIS Benchmarks and the Russian FSTEC recommendations: reduce attack surface, least privilege, logging, updates.
 
 ## Hardening checklist

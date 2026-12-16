@@ -1,5 +1,7 @@
 # 20. Auditing and file integrity: auditd, AIDE, Lynis
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/20.md) · [All 620 tasks](../workplace/README.md)
+
 Level: advanced
 
 ## auditd: who changed what

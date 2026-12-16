@@ -1,5 +1,7 @@
 # 28. Triage a VM and automate first boot
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/28.md) · [All 620 tasks](../workplace/README.md)
+
 **Ticket** | A newly provisioned VM is missing its inventory record. Decide whether the fault is on the hypervisor, in guest provisioning or in the service itself.
 
 ## Check the hypervisor

@@ -1,5 +1,7 @@
 # 22. Operate a containerized service
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/22.md) · [All 620 tasks](../workplace/README.md)
+
 **Ticket** | The process is running but clients receive HTTP 503. Prove what is wrong, restore readiness and keep the logs. Use a disposable Linux host with Python 3, curl, Docker Engine and the Compose plugin. For Ubuntu follow the [Engine installation guide](https://docs.docker.com/engine/install/ubuntu/). Use a local Docker context. The ports below are on the machine running Docker.
 
 ## Build and inspect

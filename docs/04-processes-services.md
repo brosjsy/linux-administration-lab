@@ -1,5 +1,7 @@
 # 04. Processes and services (systemd)
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/04.md) · [All 620 tasks](../workplace/README.md)
+
 ```bash
 ps aux --sort=-%cpu | head
 top / htop                         # live view, k to kill

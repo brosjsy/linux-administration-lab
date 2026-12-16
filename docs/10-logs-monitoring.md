@@ -1,5 +1,7 @@
 # 10. Logs and monitoring
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/10.md) · [All 620 tasks](../workplace/README.md)
+
 ```bash
 journalctl -p err -b                 # errors since boot
 journalctl -u ssh --since today

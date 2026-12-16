@@ -1,5 +1,7 @@
 # 30. Review a Linux infrastructure change
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/30.md) · [All 620 tasks](../workplace/README.md)
+
 **Ticket** | Add the version endpoint from [module 26](26-python-operations.md) and show how you would prevent a regression. Use a clean practice clone with Git and Python 3.10+.
 
 ```bash
