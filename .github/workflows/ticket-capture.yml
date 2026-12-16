@@ -16,9 +16,9 @@ jobs:
       - name: Prepare disposable host
         run: |
           sudo apt-get -qq update
-          sudo apt-get install -y --no-install-recommends xvfb xauth xterm imagemagick fonts-dejavu-core acl dnsutils libvirt-clients sqlite3 jq lvm2 nftables iputils-ping rsync logrotate cron sudo
+          sudo apt-get install -y --no-install-recommends xvfb xauth xterm imagemagick fonts-dejavu-core acl dnsutils libvirt-clients sqlite3 jq lvm2 nftables iputils-ping rsync logrotate cron sudo bind9-utils samba-common-bin ldap-utils shellcheck ansible-core apparmor-utils policycoreutils selinux-utils attr
       - name: Run solutions inside xterm
-        run: xvfb-run -a -s '-screen 0 1700x1000x24' python3 workplace/run.py --capture 04 05 06 07 08 09 10 11 12
+        run: xvfb-run -a -s '-screen 0 1700x1000x24' python3 workplace/run.py --capture 06 09 13 14 15 16 17 18
       - name: Save numbered PNGs only
         if: always()
         uses: actions/upload-artifact@v4
