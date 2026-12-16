@@ -1,5 +1,7 @@
 # 01. Filesystem, navigation and help
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/01.md) · [All 620 tasks](../workplace/README.md)
+
 ## Goal
 Move around the system confidently, find files and read documentation without a browser.
 

@@ -1,5 +1,7 @@
 # 09. Firewall
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/09.md) · [All 620 tasks](../workplace/README.md)
+
 ## ufw (Ubuntu)
 ```bash
 sudo ufw default deny incoming

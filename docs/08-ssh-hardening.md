@@ -1,5 +1,7 @@
 # 08. SSH and hardening
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/08.md) · [All 620 tasks](../workplace/README.md)
+
 ```bash
 ssh-keygen -t ed25519 -C "joseph@lab"
 ssh-copy-id alice@192.168.56.10

@@ -1,5 +1,7 @@
 # 27. Prove a PostgreSQL backup can be restored
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/27.md) · [All 620 tasks](../workplace/README.md)
+
 **Ticket** | Before a schema change, demonstrate that the inventory database can be recovered. The [restore drill](../lab/ops/restore.sh) creates an isolated PostgreSQL 17 container with synthetic rows, no published ports and no connection to an existing database.
 
 From the repository root on a lab Docker host with Bash, Python 3 and diff installed, run

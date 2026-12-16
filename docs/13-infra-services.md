@@ -1,5 +1,7 @@
 # 13. Infrastructure services
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/13.md) · [All 620 tasks](../workplace/README.md)
+
 ## DNS: BIND (Rocky, 192.168.56.20)
 ```bash
 sudo dnf install bind bind-utils

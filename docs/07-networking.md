@@ -1,5 +1,7 @@
 # 07. Networking
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/07.md) · [All 620 tasks](../workplace/README.md)
+
 ```bash
 ip -br a; ip r; ip -s link           # addresses, routes, errors
 ss -tulpn                            # listening ports and owning process

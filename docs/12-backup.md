@@ -1,5 +1,7 @@
 # 12. Backup and restore
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/12.md) · [All 620 tasks](../workplace/README.md)
+
 ```bash
 sudo tar -czpf /srv/backups/etc-$(date +%F).tar.gz /etc
 tar -tzf /srv/backups/etc-2026-11-06.tar.gz | head     # verify contents

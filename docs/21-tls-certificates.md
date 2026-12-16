@@ -1,5 +1,7 @@
 # 21. TLS certificates and OpenSSL
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/21.md) · [All 620 tasks](../workplace/README.md)
+
 Level: intermediate
 
 ```bash

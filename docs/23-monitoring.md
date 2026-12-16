@@ -1,5 +1,7 @@
 # 23. Monitoring: Zabbix and Prometheus
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/23.md) · [All 620 tasks](../workplace/README.md)
+
 Level: intermediate to professional
 
 On-duty engineers mostly **react to monitoring alerts**, so knowing how alerts are built matters.

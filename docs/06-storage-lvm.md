@@ -1,5 +1,7 @@
 # 06. Storage and LVM
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/06.md) · [All 620 tasks](../workplace/README.md)
+
 ```bash
 lsblk -f; df -hT; blkid
 sudo fdisk /dev/sdb               # n, p, w -> /dev/sdb1

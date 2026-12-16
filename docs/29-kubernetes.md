@@ -1,5 +1,7 @@
 # 29. Kubernetes for a Linux operator
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/29.md) · [All 620 tasks](../workplace/README.md)
+
 **Optional engineering track** | Move the [Docker service](22-containers.md) to a local two-replica deployment. Demonstrate a failed rollout, inspect events and undo the change.
 
 Use Docker, [kind](https://kind.sigs.k8s.io/docs/user/quick-start/) and kubectl on a workstation with room for a local cluster. Run from the repository root. Use a fresh cluster name. Stop if cluster creation fails. Keep the temporary kubeconfig private and run the commands in one Bash session.

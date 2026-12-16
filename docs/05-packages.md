@@ -1,5 +1,7 @@
 # 05. Package management
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/05.md) · [All 620 tasks](../workplace/README.md)
+
 | Task | Debian/Ubuntu | RHEL/Rocky |
 |------|---------------|-----------|
 | Refresh + upgrade | `apt update && apt upgrade` | `dnf upgrade` |

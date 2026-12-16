@@ -1,5 +1,7 @@
 # 02. Users, groups and sudo
 
+[20 workplace tasks with solutions and screenshots](../workplace/cases/02.md) · [All 620 tasks](../workplace/README.md)
+
 ## Tasks
 ```bash
 sudo groupadd support
