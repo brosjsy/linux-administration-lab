@@ -1,0 +1,70 @@
+name: Capture engineering exercises
+on:
+  push:
+    branches: [engineer-practice-74e1320]
+    paths: ['engineering/*.md', 'engineering/run.py', '.github/workflows/engineering-capture.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  practice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [github]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - if: matrix.lab == 'terraform'
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
+        with:
+          terraform_version: 1.10.5
+          terraform_wrapper: false
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get -y install --no-install-recommends xvfb xauth xdotool xterm imagemagick fonts-dejavu-core
+          if [[ '${{ matrix.lab }}' == ansible ]]; then sudo apt-get install -y ansible-core; fi
+      - name: Run and capture
+        env:
+          GH_TOKEN: ${{ matrix.lab == 'github' && github.token || '' }}
+        run: |
+          rm -f engineering/screens/${{ matrix.lab }}-*.png
+          xvfb-run -a -s '-screen 0 1800x1150x24' python3 -B engineering/run.py ${{ matrix.lab }} --capture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.lab }}
+          path: engineering/screens/${{ matrix.lab }}-*.png
+          if-no-files-found: error
+          retention-days: 1
+  save:
+    needs: practice
+    if: always() && !cancelled() && github.ref == 'refs/heads/engineer-practice-74e1320'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: engineer-practice-74e1320
+      - uses: actions/download-artifact@v4
+        with:
+          path: captures
+          merge-multiple: true
+      - run: |
+          mkdir -p engineering/screens
+          for lab in github; do
+            if [[ -f captures/$lab-30.png ]]; then
+              cp captures/$lab-??.png engineering/screens/
+              git add -- engineering/screens/$lab-??.png
+            fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save checked lab transcripts from isolated Ubuntu runners'
+            git push origin HEAD:refs/heads/engineer-practice-74e1320
+          fi
