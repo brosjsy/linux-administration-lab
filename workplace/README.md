@@ -2,7 +2,11 @@
 
 31 modules · 20 assignments per module · 620 command solutions and 620 terminal screenshots
 
-Choose a module, run its preparation block once and work down the page. Each ticket has a command, a check and a link to the terminal capture. For practice, try to solve the ticket from its title before reading the answer. Save the command you used, your result and what you would tell the requester.
+**First login** · [Compare a regular Linux account on Ubuntu, CentOS Stream and Red Hat UBI](accounts/README.md). See the same commands and their output on all three, then open the eight modules with inline screenshots.
+
+![Ubuntu Bash session showing the username, groups, home directory and shell](accounts/ubuntu-account.png)
+
+Choose a module, run its preparation block once and work down the page. Each ticket has a command, a check and a terminal capture or a link to it. For practice, try to solve the ticket from its title before reading the answer. Save the command you used, your result and what you would tell the requester.
 
 | Module | Open the 20 tickets | Background | First screenshot |
 |---|---|---|---|

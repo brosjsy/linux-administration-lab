@@ -11,7 +11,7 @@ Every module has commands, the reasoning behind them and a check; the lab also i
 
 Each of the 31 modules includes 20 workplace tickets. Start with [file management](workplace/cases/01.md), [Docker operations](workplace/cases/22.md), [Kubernetes](workplace/cases/29.md) or [databases](workplace/cases/31.md). Each exercise links to its terminal screenshot and explains how to check the result.
 
-[Setup guide](workplace/README.md#setup) · [Screenshot gallery](workplace/screens/) · [Example HTTP 503 capture](workplace/screens/22-14.png)
+[See a Linux account on Ubuntu, CentOS Stream and Red Hat UBI](workplace/accounts/README.md) · [Setup guide](workplace/README.md#setup) · [Screenshot gallery](workplace/screens/) · [Example HTTP 503 capture](workplace/screens/22-14.png)
 
 ## [Six company-inspired capstones](capstones/README.md)
 

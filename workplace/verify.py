@@ -61,14 +61,22 @@ def main():
             titles.add(title)
             images.add(verify_png(png))
     ensure(len(seen) == len(images) == len(list(SCREENS.glob('*.png'))) == 620, 'Coverage mismatch')
-    for path in [*lessons, *ROOT.glob('cases/*.md'), index, ROOT.parent/'README.md',
+    guide = ROOT / 'accounts' / 'README.md'
+    account_images = set()
+    for distro in ('ubuntu', 'centos', 'ubi'):
+        for topic in ('account', 'permissions'):
+            name = f'{distro}-{topic}.png'
+            ensure(f']({name})' in guide.read_text(), name)
+            account_images.add(verify_png(guide.parent / name))
+    ensure(len(account_images) == 6 and images.isdisjoint(account_images), 'Account captures')
+    for path in [guide, *lessons, *ROOT.glob('cases/*.md'), index, ROOT.parent/'README.md',
                  ROOT.parent/'LEARNING-PATH.md']:
         for target in re.findall(r'\]\(([^ )]+)\)', path.read_text()):
             if '://' in target or target.startswith('#'):
                 continue
             ensure((path.parent / target.split('#')[0]).exists(), (path, target))
             links += 1
-    print(f'PASS 31 lessons, {len(seen)} tickets, {len(images)} distinct PNGs, {links} links')
+    print(f'PASS 31 lessons, {len(seen)} tickets, {len(images)} distinct PNGs, {len(account_images)} account captures, {links} links')
 
 
 if __name__ == '__main__':
