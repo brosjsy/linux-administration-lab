@@ -5,8 +5,6 @@ from pathlib import Path
 import re
 import subprocess as sp
 import tempfile
-import textwrap
-import time
 
 ROOT = Path(__file__).resolve().parent
 LABS = "github ansible docker postgres supabase vercel linux terraform".split()
@@ -29,36 +27,12 @@ def parse(name):
     return cmds, titles, patterns
 
 
-def capture(directory, number, title, cmd, output):
-    # Display the completed command transcript. Never run the exercise twice.
-    lines = [f"{number}   |   {title}", ""]
-    for line in cmd.splitlines():
-        lines.extend(textwrap.wrap(line, width=99, initial_indent="$ " if len(lines) == 2 else "  ",
-                                   subsequent_indent="  ", replace_whitespace=False, drop_whitespace=False) or [""])
-    lines.append("")
-    for line in output.expandtabs(4).splitlines():
-        lines.extend(textwrap.wrap(line, width=99, replace_whitespace=False, drop_whitespace=False) or [""])
-    if len(lines) > 31:
-        lines = lines[:14] + ["... middle lines omitted ..."] + lines[-16:]
-    lines[0] = "\033[1;36m" + lines[0] + "\033[0m"
-    data = Path(directory) / "terminal.txt"
-    data.write_text("\n".join(lines) + "\n")
-    win = "evidence-" + number
-    with sp.Popen(["xterm", "-title", win, "-fa", "DejaVu Sans Mono", "-fs", "14",
-                   "-b", "22", "-bg", "#131b27", "-fg", "#e7edf6", "-geometry",
-                   f"102x{max(16,len(lines)+2)}+0+0", "-u8", "-e", "bash", "-c",
-                   'cat "$1" && sleep 8', "render", str(data)]) as term:
-        try:
-            wid = sp.check_output(["xdotool", "search", "--sync", "--onlyvisible",
-                                   "--name", "^"+win+"$"], timeout=7, text=True).splitlines()[0]
-            time.sleep(.45)
-            path = (ROOT / "shifts" if re.match(r"d[0-9]", number) else ROOT) / "screens" / (number + ".png")
-            path.parent.mkdir(exist_ok=True)
-            sp.run(["import", "-silent", "-window", wid, "-depth", "8", "-strip", str(path)], check=True)
-            if path.stat().st_size < 5000:
-                raise ValueError(f"Small capture {number}")
-        finally:
-            term.terminate()
+def capture(directory, env, number, cmd):
+    import sys
+    sys.path.insert(0, str(ROOT.parent))
+    from terminal_capture import terminal
+    base = ROOT / "shifts" if re.match(r"d[0-9]", number) else ROOT
+    return terminal(directory, env, cmd, base / "screens" / (number + ".png"))
 
 
 def run(name, screenshots):
@@ -83,12 +57,10 @@ def run(name, screenshots):
             execute(commands[0])
             for (n, title), cmd, pattern in zip(titles, commands[1:], patterns):
                 print(n, title, flush=True)
-                output = execute(cmd)
+                output = capture(directory, env, n, cmd) if screenshots else execute(cmd)
                 if not re.search(pattern, output, re.M):
                     raise ValueError(f"{n} expected {pattern}\n{output[-1500:]}")
-                if screenshots:
-                    capture(directory, n, title, cmd, output)
-                else:
+                if not screenshots:
                     print(output)
         finally:
             if len(commands) == 32:
