@@ -5,7 +5,6 @@ from pathlib import Path
 import re
 import subprocess as sp
 import tempfile
-import run
 
 ROOT = Path(__file__).resolve().parent
 DIR = ROOT / "shifts"
@@ -63,6 +62,7 @@ def page(day, execute=False, capture=False):
                     if not re.search(check, out, re.M):
                         raise ValueError((n, cmd, out, check))
                     if capture:
+                        import run
                         run.capture(work, n, name+" / "+task, cmd, out)
     text.append("**Close the shift** · Record which check failed, what you changed, the verification result and what the next engineer should monitor.")
     return "\n\n".join(text).replace("FENCE",chr(96)*3).replace("BKT",chr(96))+"\n"
@@ -106,8 +106,7 @@ if __name__ == "__main__":
             assert body == path.read_text(), path
             for file in re.findall(r"\]\((screens/[^)]+)\)", body):
                 images.add(verify_png(DIR/file))
-        else:
-            pass
+
         print(f"PASS shift {d:02} · 20 checks", flush=True)
     if args.verify:
         assert len(images) == (20 if args.day else 800)

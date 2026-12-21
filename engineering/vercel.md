@@ -267,7 +267,7 @@ docker run -d --name "$LAB-green" --network "$LAB" --network-alias green -p 127.
 ## vercel-19 · Block the failed release
 
 ```bash
-sleep 2; curl --retry-connrefused --retry 2 -sS -o /dev/null -w '%{http_code}\n' "http://$(cat candidate)/api/health"
+sleep 3; curl -sS -o /dev/null -w '%{http_code}\n' "http://$(cat candidate)/api/health"
 ```
 
 **Check** · The candidate is running but cannot receive traffic.
