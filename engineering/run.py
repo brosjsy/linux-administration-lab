@@ -24,7 +24,7 @@ def parse(name):
         sp.run(["bash", "-n"], input=cmd, text=True, check=True)
     for (n, _), pat in zip(titles, patterns):
         re.compile(pat)
-        if body.count(f"](screens/{n}.png)") != 1:
+        if body.count(f"](screens/{n}.png)") != 1 or f"![Terminal output for {n} · " not in body:
             raise ValueError(n)
     return cmds, titles, patterns
 

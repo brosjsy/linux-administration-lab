@@ -7,9 +7,25 @@ Every module has commands, the reasoning behind them and a check; the lab also i
 **Lab environment:** Ubuntu Server 24.04 LTS and Rocky Linux 9 (VirtualBox / Vagrant, see `lab/Vagrantfile`)
 **Start here:** [LEARNING-PATH.md](LEARNING-PATH.md) | [scenarios/](scenarios/README.md) | [5,037-task library](tasks/README.md)
 
+## [1,040 new exercises with inline terminal screenshots](engineering/README.md)
+
+[Start your first shift](engineering/shifts/day01.md) · [40-day calendar](engineering/shifts/README.md) · [Migration runbooks](engineering/migrations.md)
+
+Practice **800 tasks across 40 simulated shifts** and **240 engineering exercises**. Each command has a check and a screenshot directly underneath. The shifts reuse common incidents with different services and sample data.
+
+| Release engineering | Operations | Migration |
+|---|---|---|
+| [Git and GitHub](engineering/github.md) | [Ansible](engineering/ansible.md) | [Supabase to PostgreSQL](engineering/supabase.md) |
+| [Docker](engineering/docker.md) | [PostgreSQL](engineering/postgres.md) | [Vercel to Linux](engineering/vercel.md) |
+| [Terraform](engineering/terraform.md) | [Linux service recovery](engineering/linux.md) | [Full Supabase cutover](engineering/migrations.md) |
+
+**From the lab** · Verify that a reporting role can see its own region and no rows from the other region.
+
+![Supabase migration exercise showing the restored row security test](engineering/screens/supabase-22.png)
+
 ## [620 workplace tasks with command solutions and screenshots](workplace/README.md)
 
-Each of the 31 modules includes 20 workplace tickets. Start with [file management](workplace/cases/01.md), [Docker operations](workplace/cases/22.md), [Kubernetes](workplace/cases/29.md) or [databases](workplace/cases/31.md). Each exercise links to its terminal screenshot and explains how to check the result.
+Each of the 31 modules includes 20 workplace tickets. Start with [file management](workplace/cases/01.md), [Docker operations](workplace/cases/22.md), [Kubernetes](workplace/cases/29.md) or [databases](workplace/cases/31.md). Each exercise displays its terminal screenshot and explains how to check the result.
 
 [See a Linux account on Ubuntu, CentOS Stream and Red Hat UBI](workplace/accounts/README.md) · [Setup guide](workplace/README.md#setup) · [Screenshot gallery](workplace/screens/) · [Example HTTP 503 capture](workplace/screens/22-14.png)
 

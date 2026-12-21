@@ -31,6 +31,20 @@ Start with [module 31](lab/databases/README.md). On a small machine, run one dat
 | 15 | Sber duplicate handling and the MongoDB asset lab | TTL, RDB snapshot, restored documents and index |
 | 16 | Google availability exercise and portfolio review | Release decision, alert recovery and a sanitized report |
 
+## From individual tickets to running a service
+
+Pair each stage with the [40-shift calendar](engineering/shifts/README.md). Each day has morning checks, a support request, a change and handover. For every repeat, hide the answer, predict the output and record the reason for the next command.
+
+| Stage | Practice | Move on when you can demonstrate |
+|---|---|---|
+| First week | [Read a Linux prompt](workplace/accounts/README.md), modules 01 to 05, [first shift](engineering/shifts/day01.md) | You can locate an account, explain a mode and recover a file from an archive. |
+| Junior administrator | Shifts 01 to 10 and [Git and GitHub](engineering/github.md) | Triage an alert, resolve a conflict and back out a release without losing another change. |
+| Administrator | Shifts 11 to 20, [systemd](engineering/linux.md), [Docker](engineering/docker.md), [PostgreSQL](engineering/postgres.md) | Identify the failing process, keep its fallback available and prove the restore works. |
+| Automation engineer | Shifts 21 to 30, [Ansible](engineering/ansible.md) and [Terraform](engineering/terraform.md) | Repair one host, prove idempotence and reject a plan that would remove a required node. |
+| Independent operator | Shifts 31 to 40, [Supabase](engineering/supabase.md), [Next.js](engineering/vercel.md) and [migration gates](engineering/migrations.md) | Reconcile data and access, plan an outage and explain exactly when rollback becomes unsafe. |
+
+Each stage is practice. For real operating experience, repeat on separate VMs with monitoring and a peer reviewing the change. Record what you actually ran and never present a simulation as a customer deployment.
+
 ## Certifications that match this path
 - Linux Foundation LFCS (Linux Foundation Certified System Administrator)
 - Red Hat RHCSA, then RHCE (Ansible)

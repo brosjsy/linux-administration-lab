@@ -56,6 +56,7 @@ def main():
         for number, title in entries[1:]:
             png = SCREENS / (number + '.png')
             ensure(body.count(f'(../screens/{png.name})') == 1, number)
+            ensure(f"![{number} · " in body, f"Missing inline capture {number}")
             ensure(number not in seen and title not in titles, title)
             seen.add(number)
             titles.add(title)
