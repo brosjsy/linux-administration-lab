@@ -1,0 +1,319 @@
+Capacity alert on @
+printf 'root 49\n@ #\nboot 40\n' > usage
+Rank volumes by use~sort -k2nr usage~@ #
+Find breaches above 85 percent~awk '$2>85' usage~@ #
+Calculate the excess over 80~awk '$1=="@" {print $2-80}' usage~^!
+Project a 20 point reduction~awk '$1=="@" {$2-=20} 1' usage > forecast; cat forecast~@ &
+Check remaining breaches~awk '$2>85 {n++} END {print n+0,"over limit"}' forecast~0 over limit
+
+Slow @ HTTP requests
+printf 'GET / 20\nPOST /@ #\nGET /@ 82\nGET / 12\n' > latency
+Locate the worst request~sort -k3nr latency | head -1~POST /@
+Isolate requests over 80 ms~awk '$3>80' latency~GET /@
+Calculate the mean latency per path~awk '{a[$2]+=$3;n[$2]++} END {for(k in a) print k,a[k]/n[k]}' latency~/@
+Count requests by method~cut -d' ' -f1 latency | sort | uniq -c~3 GET
+File a slow request sample~awk '$3>85 {print $2,$3"ms"}' latency > alert; cat alert~/@ #ms
+
+Missed @ backup
+printf '@ 0\nother 1\n' > completed; printf 'other\n@\n' > required
+Review job status~cat completed~@ 0
+List successful jobs~awk '$2==1 {print $1}' completed > good; cat good~other
+Find jobs without a success record~comm -23 <(sort required) <(sort good) | tee missing~^@$
+Retry with a small snapshot~tar czf @.tgz required completed; tar tzf @.tgz~completed
+Compare archived job metadata~tar xOf @.tgz completed | cmp - completed && echo '@ metadata matches'~metadata matches
+
+Expired @ account review
+printf 'lee 30\n@ #\nben 15\n' > ages
+Sort password ages~sort -nk2 ages~@ #
+Identify accounts above 85 days~awk '$2>85 {print $1}' ages~^@$
+Estimate the grace period breach~awk '$2>80 {print $1,$2-80}' ages~@ !
+Stage a review list~awk '$2>85 {print $1,"verify owner"}' ages > review; cat review~verify owner
+Protect the review list~chmod 600 review; stat -c '%a %n' review~600 review
+
+Queue saturation at @
+printf '07 11\n08 #\n09 &\n' > queue
+Find maximum backlog~sort -k2nr queue | head -1~08 #
+Compare the last two samples~tail -2 queue~09 &
+Determine net drain in one hour~awk 'NR==2{a=$2} NR==3{print a-$2,"drained"}' queue~20 drained
+Estimate hours to drain at this rate~awk 'END {print $2/20,"hours"}' queue~hours
+Identify unresolved backlog~awk 'END {if($2>50)print "@ needs capacity"}' queue~needs capacity
+
+Memory pressure on @
+printf 'MemTotal: 1024 kB\nMemAvailable: # kB\nSwapFree: 0 kB\n' > meminfo
+Identify available memory~grep MemAvailable meminfo~# kB
+Check for free swap~grep SwapFree meminfo~0 kB
+Estimate bytes available~awk '/Available/ {print $2*1024,"bytes"}' meminfo~bytes
+Compute available percentage~awk '/Total/{t=$2} /Available/{print 100*$2/t,"%"}' meminfo~%
+Escalate below ten percent~awk '/Total/{t=$2} /Available/&&$2<t/10{print "@ escalate"}' meminfo~escalate
+
+Failed @ batch jobs
+printf 'job1 0\n@ 2\njob3 0\n@ 2\n' > exitcodes
+List nonzero exit codes~awk '$2!=0' exitcodes~@ 2
+Group by exit status~awk '{print $2}' exitcodes | sort | uniq -c~2 2
+Identify repeat failures~sort exitcodes | uniq -d~@ 2
+Calculate the failure ratio~awk '$2!=0 {n++} END{print 100*n/NR,"% failed"}' exitcodes~50 % failed
+Create one retry request per job~awk '$2!=0{print $1}' exitcodes | sort -u > retry; cat retry~^@$
+
+HTTP failures at @
+printf '200 /\n503 /@\n502 /@\n200 /health\n' > access
+Count responses by status~cut -d' ' -f1 access | sort | uniq -c~1 503
+Identify failing paths~awk '$1>=500{print $2}' access | sort | uniq -c~2 /@
+Check the health endpoint separately~grep '/health$' access~200 /health
+Calculate the error budget impact~awk '$1>=500{e++}END{print 100*e/NR,"% errors"}' access~50 % errors
+Preserve failed requests only~grep '^5' access > errors; wc -l errors~2 errors
+
+Stale @ DNS entry
+printf '192.0.2.1 api\n192.0.2.# @\n192.0.2.2 @\n' > hosts
+Identify duplicated names~awk '{print $2}' hosts | sort | uniq -d~^@$
+List competing addresses~awk '$2=="@" {print $1}' hosts~192.0.2.#
+Retain the approved address~awk '$2!="@" || $1=="192.0.2.#"' hosts > corrected; cat corrected~192.0.2.# @
+Verify unique mappings~awk '$2=="@"{n++} END{print n,"record"}' corrected~1 record
+Check unrelated names stayed intact~cmp <(grep ' api$' hosts) <(grep ' api$' corrected) && echo 'api unchanged'~api unchanged
+
+Runaway @ process report
+printf '100 @ #\n101 worker 5\n102 @ 6\n' > cpu
+Find the busiest process~sort -k3nr cpu | head -1~100 @
+Count processes by service~awk '{print $2}' cpu | sort | uniq -c~2 @
+Aggregate CPU across workers~awk '$2=="@"{sum+=$3}END{print sum,"percent"}' cpu~percent
+Find individual CPU breaches~awk '$3>85 {print "PID",$1}' cpu~PID 100
+Prepare evidence without killing anything~awk '$3>85 {print $2,"PID",$1,$3"%"}' cpu > hot; cat hot~@ PID 100
+
+Broken @ release link
+mkdir releases; echo @ > releases/v#; ln -s releases/missing current
+Find the configured path~readlink current~releases/missing
+Detect a dangling link~find . -xtype l~current
+Inspect the available build~cat releases/v#~^@$
+Replace the link atomically~ln -s releases/v# next; mv -Tf next current; readlink current~releases/v#
+Verify the active release~cmp releases/v# current && cat current~^@$
+
+Overexposed @ export
+mkdir -m 755 exports; echo @ > exports/list; chmod 666 exports/list
+List unsafe writes~find exports -type f -perm -0002~exports/list
+Record existing mode~stat -c '%a %n' exports/list~666
+Restrict directory traversal~chmod 750 exports; stat -c '%a' exports~750
+Make the export group-readable only~chmod 640 exports/list; stat -c '%a' exports/list~640
+Prove no other write access remains~find exports -perm -0002 | wc -l~^0$
+
+Damaged @ compressed log
+echo '@ record #' > log; gzip -c log > log.gz; head -c 10 log.gz > received.gz
+Measure the damaged payload~wc -c received.gz~10 received
+Detect truncation~if gzip -t received.gz 2>/dev/null; then exit 1; else echo truncated; fi~truncated
+Request a fresh local copy~cp log.gz received.gz; gzip -t received.gz && echo verified~verified
+Inspect one event without extraction~zgrep '@' received.gz~@ record #
+Verify decompressed bytes~gzip -dc received.gz | cmp - log && echo identical~identical
+
+Missing @ configuration
+mkdir -p active golden; echo 'port=#' > golden/@.conf; touch active/keep
+List files that should exist~ls golden~@.conf
+Identify missing names~comm -23 <(ls golden) <(ls active)~@.conf
+Restore the missing file with restricted mode~install -m 600 golden/@.conf active/; stat -c '%a' active/@.conf~600
+Validate its setting~grep -x 'port=#' active/@.conf~port=#
+Ensure local files survive restore~ls active~keep
+
+Mixed @ ownership records
+printf 'lee:1001\n@:10#\nben:10#\n' > users
+Locate duplicate IDs~cut -d: -f2 users | sort | uniq -d~10#
+Identify affected names~awk -F: '$2==10# {print $1}' users~ben
+Stage an unused sample ID~sed 's/^ben:.*/ben:20#/' users > next; grep ben next~ben:20#
+Recheck uniqueness~cut -d: -f2 next | sort -u | wc -l~^3$
+Confirm the approved account kept its ID~grep '^@:' next~@:10#
+
+Unapproved @ access
+printf 'ana\nben\n' > approved; printf 'ana\n@\n' > actual
+Identify unapproved access~comm -13 <(sort approved) <(sort actual)~^@$
+Find missing approved users~comm -23 <(sort approved) <(sort actual)~ben
+Find memberships that can remain~comm -12 <(sort approved) <(sort actual)~ana
+Stage only approved membership~sort -u approved > proposed; cat proposed~ben
+Check the review proposal~cmp proposed approved && echo 'approved set matches'~approved set matches
+
+Broken @ archive manifest
+mkdir evidence; echo 'event #' > evidence/@; sha256sum evidence/@ > manifest; cp evidence/@ backup; echo invalid >> evidence/@
+Locate the suspect artifact~cat manifest~evidence/@
+Confirm checksum failure~if sha256sum -c manifest > result 2>&1; then exit 1; fi; grep FAILED result~FAILED
+Inspect the unexpected addition~tail -1 evidence/@~invalid
+Preserve the damaged copy before recovery~cp evidence/@ damaged; cp backup evidence/@; tail -1 damaged~invalid
+Revalidate restored evidence~sha256sum -c manifest~OK
+
+Failed @ shell deployment
+printf 'if true; then\necho @\n' > start.sh
+Detect incomplete shell syntax~if bash -n start.sh 2> err; then exit 1; fi; head -1 err~syntax error
+Number source lines~nl -ba start.sh~echo @
+Stage the missing terminator~cp start.sh next; echo fi >> next; tail -1 next~^fi$
+Validate the candidate without executing it~bash -n next && echo 'syntax OK'~syntax OK
+Test the approved script locally~bash next~^@$
+
+Wrong @ file delimiter
+printf 'name;id\n@;#\nops;40\n' > staff.csv
+Inspect the header~head -1 staff.csv~name;id
+Prove comma parsing fails~awk -F, 'NR==2{print NF,"field"}' staff.csv~1 field
+Normalize a simple unquoted export~tr ';' ',' < staff.csv > fixed.csv; head -2 fixed.csv~@,#
+Reject malformed records~awk -F, 'NF!=2{bad++} END{print bad+0,"bad rows"}' fixed.csv~0 bad rows
+Validate the selected user ID~awk -F, '$1=="@"{print $2}' fixed.csv~^#$
+
+@ archive retention review
+mkdir logs; touch logs/@.old logs/@.today; touch -d '45 days ago' logs/@.old
+Identify aged logs~find logs -type f -mtime +30~@.old
+List recent files to keep~find logs -type f -mtime -1~@.today
+Build a null-delimited candidate list~find logs -type f -mtime +30 -print0 > list; xargs -0 -n1 echo < list~@.old
+Archive only the approved selection~tar czf cold.tgz --null -T list; tar tzf cold.tgz~@.old
+Confirm the original remains available~test -f logs/@.today && echo 'current log retained'~current log retained
+
+Stage @ web routing
+printf '/health local\n/@ old\n' > routes
+Identify the traffic target~grep '^/@ ' routes~old
+Save the previous routing table~cp routes before; cat before~health local
+Stage the destination~sed 's|^/@ old$|/@ green|' before > candidate; grep green candidate~/@ green
+Check that health stays local~grep -x '/health local' candidate~health local
+Promote and inspect the new map~mv candidate routes; cat routes~/@ green
+
+Rotate @ worker logs
+mkdir spool; printf 'first\n@\n' > spool/worker.log
+Determine the current line count~wc -l spool/worker.log~2 spool
+Preserve the previous generation~mv spool/worker.log spool/worker.log.1; ls spool~log.1
+Create the next log securely~install -m 640 /dev/null spool/worker.log; stat -c '%a' spool/worker.log~640
+Compress the closed generation~gzip spool/worker.log.1; zcat spool/worker.log.1.gz~^@$
+Verify new writes stay separate~echo 'reopened' >> spool/worker.log; cat spool/worker.log~reopened
+
+Check @ scheduled exports
+printf '15 2 * * * /opt/export-@\n15 2 * * * /opt/archive\n' > schedule
+Find the export time~grep 'export' schedule~15 2
+Detect overlapping schedules~cut -d' ' -f1-5 schedule | sort | uniq -d~15 2
+Move the archive later in a draft~sed '/archive/s/^15 2/45 3/' schedule > draft; grep archive draft~45 3
+Check field counts for simple entries~awk 'NF==6 {n++} END{print n,"entries"}' draft~2 entries
+Confirm no coincident starts~cut -d' ' -f1-5 draft | sort | uniq -d | wc -l~^0$
+
+Audit @ service startup settings
+printf '[Service]\nRestart=no\nExecStart=/opt/@\n' > service.ini
+Locate the executable~grep ExecStart service.ini~/opt/@
+Read restart policy~grep Restart service.ini~Restart=no
+Draft recovery on failure~sed 's/Restart=no/Restart=on-failure/' service.ini > revised; cat revised~Restart=on-failure
+Add a retry delay~echo 'RestartSec=10s' >> revised; tail -1 revised~10s
+Verify the command was preserved~cmp <(grep ExecStart service.ini) <(grep ExecStart revised) && echo 'same binary'~same binary
+
+Staged @ deployment variables
+printf 'APP=@\nPORT=80#\n' > runtime; printf 'APP\nPORT\nREGION\n' > required
+Inventory only variable names~cut -d= -f1 runtime~APP
+Find missing keys~comm -23 <(sort required) <(cut -d= -f1 runtime | sort)~REGION
+Add a nonsecret regional setting~echo 'REGION=@' >> runtime; grep REGION runtime~REGION=@
+Check for key duplication~cut -d= -f1 runtime | sort | uniq -d | wc -l~^0$
+Verify all required settings exist~cmp <(sort required) <(cut -d= -f1 runtime | sort) && echo 'complete'~complete
+
+Build a private @ artifact
+mkdir pkg; echo 'build-#' > pkg/version; echo @ > pkg/name
+Inventory package contents~find pkg -type f | sort~pkg/version
+Create a reproducible tarball~tar --sort=name --mtime=1970-01-01 --owner=0 --group=0 -cf app.tar pkg; tar tf app.tar~pkg/name
+Verify the embedded version~tar xOf app.tar pkg/version~build-#
+Record the release checksum~sha256sum app.tar > digest; cat digest~app.tar
+Perform clean extraction~mkdir unpack; tar -C unpack -xf app.tar; diff -r pkg unpack/pkg && cat unpack/pkg/name~^@$
+
+Check @ container settings
+echo '{"app":"@","privileged":true,"memory":#}' > config.json
+Parse the release metadata~jq -r '.app' config.json~^@$
+Identify privileged mode~jq '.privileged' config.json~true
+Draft a restricted deployment~jq '.privileged=false' config.json > restricted; jq . restricted~false
+Verify the memory allocation survived~jq -e '.memory==#' restricted~true
+Block elevated deployment~jq -e '.privileged==false and .memory>0' restricted~true
+
+Document @ network allocation
+echo '192.0.2.#/28' > cidr
+Normalize the network address~python3 -c 'import ipaddress as i;print(i.ip_interface(open("cidr").read().strip()).network)'~/28
+Calculate the subnet mask~python3 -c 'import ipaddress as i;print(i.ip_interface("192.0.2.#/28").netmask)'~255.255.255.240
+Count usable IPv4 addresses~python3 -c 'import ipaddress as i;print(len(list(i.ip_network("192.0.2.#/28",False).hosts())))'~14
+Check an out-of-range peer~python3 -c 'import ipaddress as i;print(i.ip_address("192.0.2.200") in i.ip_network("192.0.2.#/28",False))'~False
+Save the broadcast address~python3 -c 'import ipaddress as i;print(i.ip_network("192.0.2.#/28",False).broadcast_address)' | tee broadcast~192.0.2.
+
+@ mirror configuration validation
+printf '{"node":"@","replicas":0}\n' > site.json
+Inspect desired scale~jq '.replicas' site.json~^0$
+Reject a zero-sized pool~if jq -e '.replicas>0' site.json; then exit 1; fi~false
+Prepare a two-node rollout~jq '.replicas=2' site.json > plan; jq '.replicas' plan~^2$
+Check capacity boundaries~jq -e '.replicas>=2 and .replicas<=4' plan~true
+Publish the validated plan locally~mv plan site.json; jq -r '[.node,.replicas] | join(" ")' site.json~@
+
+@ recovery bundle for support
+mkdir incident; printf 'id=#\nuser=@\n' > incident/ticket; echo 'service unavailable' > incident/event
+List the collection scope~ls incident~event
+Create a redacted ticket copy~mkdir share; sed 's/^user=.*/user=redacted/' incident/ticket > share/ticket; cat share/ticket~redacted
+Include the observed failure~cp incident/event share/; cat share/event~unavailable
+Test that the username was removed~if grep -r '@' share; then exit 1; else echo 'privacy check passed'; fi~privacy check passed
+Seal the report for handover~tar czf support.tgz share; tar tzf support.tgz~share/ticket
+
+End-of-day @ backup acceptance
+mkdir source; echo 'ticket-#' > source/@; tar czf backup.tgz source
+Check archive readability~gzip -t backup.tgz && echo readable~readable
+Review restore paths~tar tzf backup.tgz~source/@
+Extract into a clean location~mkdir target; tar -C target -xzf backup.tgz; find target -type f~target/source/@
+Compare recovered content~diff -r source target/source && cat target/source/@~ticket-#
+Record restore evidence~sha256sum source/@ target/source/@~target/source/@
+
+@ change window reconciliation
+printf 'C# review\nC21 approved\n' > requested; printf 'C21 success\nC# pending\n' > executed
+Read the approved list~grep approved requested~C21
+Locate unresolved changes~grep pending executed~C#
+Join change outcomes with approvals~join <(sort requested) <(sort executed) > combined; cat combined~approved success
+Check for unapproved successful changes~awk '$2!="approved" && $3=="success"{n++}END{print n+0,"violations"}' combined~0 violations
+Write the next shift action~awk '$3=="pending"{print "review",$1}' combined > handover; cat handover~review C#
+
+Reconcile @ asset inventory
+printf '@\nweb\nworker\n' > wanted; printf 'web\nworker\nlegacy\n' > seen
+Find absent systems~comm -23 <(sort wanted) <(sort seen)~^@$
+Identify unmanaged hosts~comm -13 <(sort wanted) <(sort seen)~legacy
+Count reconciled systems~comm -12 <(sort wanted) <(sort seen) | wc -l~^2$
+Draft an enrollment request~awk '$1=="@" {print "enroll",$1}' wanted > actions; cat actions~enroll @
+Flag retirement for review~echo 'review legacy' >> actions; wc -l actions~2 actions
+
+@ storage growth estimate
+printf '1 30\n2 40\n3 #\n' > growth
+Inspect latest daily use~tail -1 growth~3 #
+Calculate last interval change~awk 'NR==2{x=$2} END{print $2-x,"GiB growth"}' growth~GiB growth
+Estimate free space on a 100 GiB volume~awk 'END{print 100-$2,"GiB free"}' growth~GiB free
+Forecast tomorrow at the same rate~awk 'NR==2{x=$2} END{print 2*$2-x,"GiB projected"}' growth~GiB projected
+Escalate projected exhaustion~awk 'NR==2{x=$2} END{if(2*$2-x>100) print "expand @"}' growth~expand @
+
+@ incident timeline
+printf '10:09 resolved\n10:02 alert\n10:05 mitigated\n' > events
+Order the event timeline~sort events > timeline; head -1 timeline~10:02 alert
+Identify mitigation time~grep mitigated timeline~10:05
+Calculate minutes to mitigation~awk -F'[: ]' 'NR==1{t=$2} NR==2{print $2-t,"minutes"}' timeline~3 minutes
+Calculate time until resolution~awk -F'[: ]' 'NR==1{t=$2} END{print $2-t,"minutes"}' timeline~7 minutes
+Prepare timeline evidence~sed 's/^/@ /' timeline > handoff; tail -1 handoff~@ 10:09 resolved
+
+Reconcile @ invoice exports
+printf 'a #\nb 50\n' > upstream; printf 'a #\n' > downstream
+Compare row counts~wc -l upstream downstream~1 downstream
+Find missing keys~comm -23 <(cut -d' ' -f1 upstream) <(cut -d' ' -f1 downstream)~^b$
+Estimate missing value~awk 'NR==FNR{x+=$2;next}{x-=$2}END{print x,"missing"}' upstream downstream~50 missing
+Stage the missing entry~grep '^b ' upstream >> downstream; cat downstream~b 50
+Verify identical exports~cmp upstream downstream && echo 'reconciled'~reconciled
+
+@ application health acceptance
+printf '/ 200\n/login 200\n/ready 503\n' > before
+Identify the unhealthy endpoint~awk '$2!=200' before~/ready 503
+Check the login path separately~grep '^/login ' before~200
+Prepare a new sample after simulated recovery~sed 's/503/200/' before > after; tail -1 after~/ready 200
+Check every required route was tested~cmp <(cut -d' ' -f1 before) <(cut -d' ' -f1 after) && echo covered~covered
+Make a release decision from the sample~awk '$2!=200{e++}END{if(NR==3&&!e)print "pass @"}' after~pass @
+
+@ service availability report
+printf '600 590\n400 390\n' > probes
+Calculate total probes~awk '{a+=$1}END{print a}' probes~1000
+Calculate successes~awk '{a+=$2}END{print a}' probes~980
+Calculate errors~awk '{a+=$1-$2}END{print a,"errors"}' probes~20 errors
+Calculate weighted availability~awk '{a+=$1;b+=$2}END{print b*100/a,"%"}' probes~98 %
+Decide against a 99 percent target~awk '{a+=$1;b+=$2}END{if(b*100/a<99)print "hold @ release"}' probes~hold @
+
+@ package rollback record
+printf 'app 1.2.#\nlib 3.1\n' > stable; sed 's/^app .*/app 2.0/' stable > live
+Locate the installed application version~grep app live~2.0
+Check the last known good build~grep app stable~1.2.#
+Validate the library stayed constant~cmp <(grep lib live) <(grep lib stable) && echo unchanged~unchanged
+Stage the rollback manifest~cp stable rollback; cat rollback~1.2.#
+Commit the simulated rollback~mv rollback live; cmp stable live && echo 'manifest restored'~manifest restored
+
+@ priority ticket handover
+printf 'INC-# P1 open\nINC-11 P2 closed\nINC-12 P3 open\n' > tickets
+Count open tickets~grep -c ' open$' tickets~^2$
+Find urgent unresolved work~awk '$2=="P1" && $3=="open"' tickets~INC-#
+Exclude completed work~awk '$3!="closed"' tickets > pending; cat pending~INC-12
+Rank outstanding assignments~sort -k2 pending > sorted; head -1 sorted~P1 open
+Write the incoming engineer handoff~awk '{print "@",$1,$2,"follow up"}' sorted > next; cat next~@ INC-#

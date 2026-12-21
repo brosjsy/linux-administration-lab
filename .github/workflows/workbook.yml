@@ -1,9 +1,9 @@
 name: Workplace workbook
 on:
   push:
-    paths: ['workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
+    paths: ['engineering/**', 'workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
   pull_request:
-    paths: ['workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
+    paths: ['engineering/**', 'workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
 permissions:
   contents: read
 jobs:
@@ -15,3 +15,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B workplace/verify.py
+      - run: python3 -B engineering/run.py verify
+      - run: python3 -B engineering/shift.py --verify
