@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ['d1', 'github', 'w01 02']
+        group: ['w03 04 05 06 07', 'w08 09 10 11 12', 'w13 14 15 16 17', 'w18 19 20 21 22', 'w23 24 25 26 27', 'w28 29 30 31', 'ansible', 'postgres', 'terraform', 'docker', 'linux', 'vercel', 'supabase', 'd2 3 4 5 6 7 8 9 10', 'd11 12 13 14 15 16 17 18 19 20', 'd21 22 23 24 25 26 27 28 29 30', 'd31 32 33 34 35 36 37 38 39 40', 'intro']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -39,12 +39,19 @@ jobs:
           mkdir -p publish
           run_lab() { xvfb-run -a -s '-screen 0 1800x2200x24' python3 -B "$@"; }
           case "$group" in
+            intro)
+              run_lab workplace/intro.py
+              cp --parents workplace/examples/*.png publish/ ;;
             w*)
               for m in ${group#w}; do
+                if [[ $m == 29 ]] && ! command -v kind; then
+                  go install sigs.k8s.io/kind@v0.29.0
+                  export PATH="$(go env GOPATH)/bin:$PATH"
+                fi
                 run_lab workplace/run.py --capture "$m"
                 cp --parents workplace/screens/$m-??.png publish/
               done ;;
-            d*)
+            d[0-9]*)
               for day in ${group#d}; do
                 run_lab engineering/shift.py "$day" --capture
                 cp --parents engineering/shifts/screens/d$(printf %02d "$day")-??.png publish/
@@ -75,8 +82,9 @@ jobs:
           path: new
           merge-multiple: true
       - run: |
-          for d in workplace/screens engineering/screens engineering/shifts/screens; do
+          for d in workplace/examples workplace/screens engineering/screens engineering/shifts/screens; do
             if [[ -d "new/$d" ]]; then
+              mkdir -p "$d"
               cp "new/$d/"*.png "$d/"
               git add -- "$d"
             fi
