@@ -50,6 +50,7 @@ def main():
         body = page.read_text()
         ensure(f'workplace/cases/{module}.md' in lesson.read_text(), lesson)
         ensure(f'cases/{module}.md' in index.read_text(), module)
+        ensure(f"](screens/{module}-01.png)" in index.read_text(), f"Missing preview for {module}")
         entries, _ = read(module)
         checks = re.findall(r'^\*\*Check\*\* · (.+)$', body, re.M)
         ensure(len(checks) == 20, page)
@@ -70,6 +71,12 @@ def main():
             ensure(f']({name})' in guide.read_text(), name)
             account_images.add(verify_png(guide.parent / name))
     ensure(len(account_images) == 6 and images.isdisjoint(account_images), 'Account captures')
+    examples = set()
+    for name in ('clone', 'practice', 'manual'):
+        example = ROOT / 'examples' / f'{name}.png'
+        ensure(f'](examples/{name}.png)' in index.read_text(), example)
+        examples.add(verify_png(example))
+    ensure(len(examples) == 3 and images.isdisjoint(examples), 'Setup screenshots')
     for path in [guide, *lessons, *ROOT.glob('cases/*.md'), index, ROOT.parent/'README.md',
                  ROOT.parent/'LEARNING-PATH.md']:
         for target in re.findall(r'\]\(([^ )]+)\)', path.read_text()):
@@ -77,7 +84,7 @@ def main():
                 continue
             ensure((path.parent / target.split('#')[0]).exists(), (path, target))
             links += 1
-    print(f'PASS 31 lessons, {len(seen)} tickets, {len(images)} distinct PNGs, {len(account_images)} account captures, {links} links')
+    print(f'PASS 31 lessons, {len(seen)} tickets, {len(images)} distinct PNGs, {len(account_images)} account captures, {len(examples)} setup captures, {links} links')
 
 
 if __name__ == '__main__':

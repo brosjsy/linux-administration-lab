@@ -25,7 +25,7 @@ Practice **800 tasks across 40 simulated shifts** and **240 engineering exercise
 
 ## [620 workplace tasks with command solutions and screenshots](workplace/README.md)
 
-Each of the 31 modules includes 20 workplace tickets. Start with [file management](workplace/cases/01.md), [Docker operations](workplace/cases/22.md), [Kubernetes](workplace/cases/29.md) or [databases](workplace/cases/31.md). Each exercise displays its terminal screenshot and explains how to check the result.
+Each of the 31 modules includes 20 workplace tickets. Start with [file management](workplace/cases/01.md), [Docker operations](workplace/cases/22.md), [Kubernetes](workplace/cases/29.md) or [databases](workplace/cases/31.md). Each exercise shows a live Ubuntu terminal screenshot and explains how to check the result. [Preview a terminal session from each module](workplace/README.md#ubuntu-screenshots).
 
 [See a Linux account on Ubuntu, CentOS Stream and Red Hat UBI](workplace/accounts/README.md) · [Setup guide](workplace/README.md#setup) · [Screenshot gallery](workplace/screens/) · [Example HTTP 503 capture](workplace/screens/22-14.png)
 
