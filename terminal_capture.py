@@ -46,8 +46,9 @@ def terminal(cwd, env, command, path, timeout=150):
             session["XAUTHORITY"] = os.environ["XAUTHORITY"]
         log = folder / "tty"
         shell = "bash --noprofile --rcfile " + shlex.quote(str(folder / "rc")) + " -i"
+        columns = 120 if path.name.startswith(("ansible-", "17-")) else 84
         args = ["xterm", "-fa", "DejaVu Sans Mono", "-fs", "15", "-b", "18",
-                "-geometry", "84x64+0+0", "-bg", "#300a24", "-fg", "#eeeeec",
+                "-geometry", f"{columns}x64+0+0", "-bg", "#300a24", "-fg", "#eeeeec",
                 "-xrm", "XTerm*color12: #729fcf", "-xrm", "XTerm*color10: #8ae234",
                 "-u8", "-e", "script", "-qefc", shell, str(log)]
         with sp.Popen(args, cwd=cwd, env=session) as term:

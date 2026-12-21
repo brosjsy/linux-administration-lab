@@ -23,17 +23,17 @@ ansible_connection=local
 ansible_python_interpreter=/usr/bin/python3
 EOF
 printf '[defaults]\ninventory=./hosts\nretry_files_enabled=False\n' > ansible.cfg
-printf 'port: 8000\nrelease: blue\n' > roles/web/defaults/main.yml
-echo 'port: 8080' > group_vars/edge.yml
+printf 'app_port: 8000\nrelease: blue\n' > roles/web/defaults/main.yml
+echo 'app_port: 8080' > group_vars/edge.yml
 cat > roles/web/templates/app.j2 <<'EOF'
 node={{ inventory_hostname }}
-port={{ port }}
+port={{ app_port }}
 release={{ release }}
 EOF
 cat > roles/web/tasks/main.yml <<'EOF'
 - name: Guard service port
   ansible.builtin.assert:
-    that: port | int >= 1024 and port | int < 65536
+    that: app_port | int >= 1024 and app_port | int < 65536
   tags: always
 - name: Prepare private directory
   ansible.builtin.file:
@@ -261,7 +261,7 @@ grep -c 'changed=0 .*failed=0' recap | grep -x 3
 ## ansible-19 · Detect a bad service port
 
 ```bash
-if ansible-playbook deploy.yml -l web1 -e port=70000 > bad; then exit 1; fi
+if ansible-playbook deploy.yml -l web1 -e app_port=70000 > bad; then exit 1; fi
 grep 'failed=1' bad
 ```
 

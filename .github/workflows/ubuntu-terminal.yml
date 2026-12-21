@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ['w04']
+        group: ['ansible', 'w17']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -28,7 +28,7 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get install -y --no-install-recommends xvfb xauth xdotool xclip xterm imagemagick fonts-dejavu-core
           case "${{ matrix.group }}" in
-            w04) true ;;
+            w17) sudo apt-get install -y ansible-core ;;
             w*) sudo apt-get install -y acl file e2fsprogs lvm2 iproute2 iputils-ping openssh-client nftables logrotate cron rsync bind9-utils samba-common-bin ldap-utils shellcheck ansible-core apparmor-utils policycoreutils selinux-utils auditd openssl procps libvirt-clients qemu-utils sqlite3 ;;
             ansible) sudo apt-get install -y ansible-core ;;
           esac
