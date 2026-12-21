@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [ansible, docker, postgres]
+        lab: [supabase]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -56,7 +56,7 @@ jobs:
           merge-multiple: true
       - run: |
           mkdir -p engineering/screens
-          for lab in ansible docker postgres; do
+          for lab in supabase; do
             if [[ -f captures/$lab-30.png ]]; then
               cp captures/$lab-??.png engineering/screens/
               git add -- engineering/screens/$lab-??.png
