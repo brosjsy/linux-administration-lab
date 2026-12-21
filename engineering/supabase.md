@@ -40,6 +40,7 @@ chmod 700 source-db storage
 ./source-db <<'SQL'
 CREATE SCHEMA dispatch;
 CREATE ROLE lane_reader NOLOGIN;
+GRANT lane_reader TO postgres;
 CREATE ROLE lane_writer NOLOGIN;
 CREATE TABLE dispatch.parcels (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, lane text NOT NULL, cents int CHECK(cents>0));
 INSERT INTO dispatch.parcels(lane,cents) VALUES ('east',500),('west',900),('east',300);
