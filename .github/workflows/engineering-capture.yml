@@ -13,30 +13,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [supabase]
+        lab: [1,6,11,16,21,26,31,36]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - if: matrix.lab == 'terraform'
-        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd
-        with:
-          terraform_version: 1.10.5
-          terraform_wrapper: false
       - run: |
           sudo apt-get -qq update
           sudo apt-get -y install --no-install-recommends xvfb xauth xdotool xterm imagemagick fonts-dejavu-core
-          if [[ '${{ matrix.lab }}' == ansible ]]; then sudo apt-get install -y ansible-core; fi
-      - name: Run and capture
-        env:
-          GH_TOKEN: ${{ matrix.lab == 'github' && github.token || '' }}
+      - name: Replay five shifts
         run: |
-          rm -f engineering/screens/${{ matrix.lab }}-*.png
-          xvfb-run -a -s '-screen 0 1800x1150x24' python3 -B engineering/run.py ${{ matrix.lab }} --capture
+          first=${{ matrix.lab }}
+          for day in $(seq "$first" "$((first+4))"); do
+            xvfb-run -a -s '-screen 0 1800x1150x24' python3 -B engineering/shift.py "$day" --generate --capture
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.lab }}
-          path: engineering/screens/${{ matrix.lab }}-*.png
+          path: engineering/shifts/
           if-no-files-found: error
           retention-days: 1
   save:
@@ -55,13 +49,10 @@ jobs:
           path: captures
           merge-multiple: true
       - run: |
-          mkdir -p engineering/screens
-          for lab in supabase; do
-            if [[ -f captures/$lab-30.png ]]; then
-              cp captures/$lab-??.png engineering/screens/
-              git add -- engineering/screens/$lab-??.png
-            fi
-          done
+          mkdir -p engineering/shifts/screens
+          cp captures/screens/d??-??.png engineering/shifts/screens/
+          cp captures/*.md engineering/shifts/
+          git add -- engineering/shifts/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then

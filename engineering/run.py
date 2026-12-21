@@ -52,7 +52,7 @@ def capture(directory, number, title, cmd, output):
             wid = sp.check_output(["xdotool", "search", "--sync", "--onlyvisible",
                                    "--name", "^"+win+"$"], timeout=7, text=True).splitlines()[0]
             time.sleep(.45)
-            path = ROOT / "screens" / (number + ".png")
+            path = (ROOT / "shifts" if re.match(r"d[0-9]", number) else ROOT) / "screens" / (number + ".png")
             path.parent.mkdir(exist_ok=True)
             sp.run(["import", "-silent", "-window", wid, "-depth", "8", "-strip", str(path)], check=True)
             if path.stat().st_size < 5000:
