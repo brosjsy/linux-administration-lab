@@ -87,7 +87,8 @@ def terminal(cwd, env, command, path, timeout=150):
                 rows = int(report[1]) if report else 64
                 if rows >= 64:
                     raise RuntimeError(f"{path.name}: review height ({rows} rows)")
-                pixels = max(410, (height-36)*(rows+1)//64 + 36)
+                # Keep one spare row below the prompt, even for short sessions.
+                pixels = (height - 36) * (rows + 1) // 64 + 36
                 sp.run(["import", "-silent", "-window", wid, "-crop",
                         f"{width}x{min(pixels,height)}+0+0", "-depth", "8",
                         "-strip", str(path.resolve())], check=True)
