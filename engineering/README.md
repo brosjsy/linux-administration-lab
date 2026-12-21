@@ -95,7 +95,7 @@ Stop on any unexpected error. Run the page's **Finish** commands in this same di
 
 ### Screenshot method and verification
 
-The runner executes each task once and checks the result. It then displays the command and captured output in xterm on Xvfb and saves that terminal window as a PNG. Long output is shortened in the middle with a visible marker. These are terminal transcripts, not cloud dashboard screenshots. IDs, timing, ports and service versions can differ on your VM. The full hosted migration guide is an operator procedure. Its cloud steps were not executed.
+The [capture helper](../terminal_capture.py) enters the displayed command into a live interactive Bash session on an Ubuntu 24.04 runner. It checks the exit status, records the output for validation and takes a screenshot of xterm when the next prompt appears. The terminal runs on a private Xvfb display. The green text identifies the lab account and host. The blue text shows the working directory. Your prompt, port numbers, timing and versions may differ. The hosted migration guide describes additional cloud steps that were not executed.
 
 ```bash
 python3 -B engineering/run.py verify
@@ -103,11 +103,11 @@ python3 -B engineering/shift.py --verify
 python3 -B workplace/verify.py
 ```
 
-To regenerate examples in a disposable clone, install `xvfb xauth xdotool xterm imagemagick fonts-dejavu-core` on Ubuntu. The next commands overwrite the matching local images and shift page. Use a clean workspace and private sample data.
+To regenerate examples in a disposable clone, install `xvfb xauth xdotool xclip util-linux xterm imagemagick fonts-dejavu-core` on Ubuntu. The next commands overwrite the matching local images and shift page. Use a clean workspace and private sample data.
 
 ```bash
-xvfb-run -a -s '-screen 0 1800x1150x24' python3 -B engineering/run.py ansible --capture
-xvfb-run -a -s '-screen 0 1800x1150x24' python3 -B engineering/shift.py 1 --generate --capture
+xvfb-run -a -s '-screen 0 1800x2200x24' python3 -B engineering/run.py ansible --capture
+xvfb-run -a -s '-screen 0 1800x2200x24' python3 -B engineering/shift.py 1 --generate --capture
 ```
 
 ### Prove readiness

@@ -1,9 +1,9 @@
 name: Workplace workbook
 on:
   push:
-    paths: ['engineering/**', 'workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
+    paths: ['terminal_capture.py', 'engineering/**', 'workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
   pull_request:
-    paths: ['engineering/**', 'workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
+    paths: ['terminal_capture.py', 'engineering/**', 'workplace/**', 'docs/**', 'lab/databases/README.md', '.github/workflows/workbook.yml']
 permissions:
   contents: read
 jobs:

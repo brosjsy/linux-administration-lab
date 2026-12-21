@@ -56,14 +56,16 @@ def page(day, execute=False, capture=False):
                          f"**Check** · Look for BKT{check}BKT in the output.",
                          f"![{name} · {task}](screens/{n}.png)"]
                 if execute:
-                    out = shell(cmd)
+                    if capture:
+                        import run
+                        env = dict(HOME=work, PATH=os.environ["PATH"], LC_ALL="C.UTF-8")
+                        out = run.capture(folder, env, n, cmd)
+                    else:
+                        out = shell(cmd)
                     if not capture and not args.generate:
                         print(n, task, "\n$ "+cmd+"\n"+out)
                     if not re.search(check, out, re.M):
                         raise ValueError((n, cmd, out, check))
-                    if capture:
-                        import run
-                        run.capture(work, n, name+" / "+task, cmd, out)
     text.append("**Close the shift** · Record which check failed, what you changed, the verification result and what the next engineer should monitor.")
     return "\n\n".join(text).replace("FENCE",chr(96)*3).replace("BKT",chr(96))+"\n"
 
