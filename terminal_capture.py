@@ -17,7 +17,7 @@ PS1='\[\e[01;32m\]\u@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 PS2='> '
 PS0='\e]0;executing\a'
 bind 'set enable-bracketed-paste on'
-bind -x '"\C-g": READLINE_LINE=$(<"$SHOT/command"); READLINE_POINT=${#READLINE_LINE}'
+bind 'set enable-active-region off'
 record_prompt() {
     local rc=$? cursor
     if [[ -e "$SHOT/armed" ]]; then
@@ -32,7 +32,7 @@ PROMPT_COMMAND=record_prompt
 """
 
 
-def terminal(cwd, env, command, path, timeout=360):
+def terminal(cwd, env, command, path, timeout=150):
     path = Path(path)
     path.parent.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(prefix="xterm-") as tmp:
@@ -63,8 +63,12 @@ def terminal(cwd, env, command, path, timeout=360):
             try:
                 wid = wait_for("ready", 12)
                 (folder / "armed").touch()
+                # Use X11 primary selection only inside the private Xvfb display.
+                sp.run(["xclip", "-selection", "primary", "-in", str(folder/"command")],
+                       check=True, stdout=sp.DEVNULL, stderr=sp.DEVNULL, timeout=8)
+                time.sleep(.06)
                 sp.run(["xdotool", "windowfocus", "--sync", wid, "key",
-                        "--delay", "20", "ctrl+g", "Return"], check=True, timeout=8)
+                        "--delay", "55", "shift+Insert", "Return"], check=True, timeout=8)
                 status = wait_for("status", timeout)
                 if status.split()[0] != "0":
                     raise RuntimeError(f"{path.name}: return code {status.split()[0]}")
@@ -73,7 +77,7 @@ def terminal(cwd, env, command, path, timeout=360):
                 marker = "\033]0;executing\007"
                 if marker not in buf:
                     raise RuntimeError(f"{path.name} missing shell start")
-                output = buf.split(marker, 1)[1].split("\033[6n", 1)[0]
+                output = buf.split(marker, 1)[1].split("\033[6n", 1)[0].replace(marker, "")
                 output = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]", "", output).replace("\r", "").rstrip()
                 dims = sp.check_output(["xdotool", "getwindowgeometry", "--shell", wid], text=True)
                 height = int(re.search(r"HEIGHT=(\d+)", dims)[1])
