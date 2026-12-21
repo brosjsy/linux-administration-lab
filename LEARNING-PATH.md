@@ -2,6 +2,34 @@
 
 [Practice all 31 modules](workplace/README.md) with 20 workplace assignments per module. Work through each set in order, then repeat five assignments without looking at the solution. Save one sanitized incident report per module.
 
+## First login on Ubuntu
+
+![Ubuntu 24.04 Bash session showing joseph, groups, home directory, login shell and apt](workplace/accounts/ubuntu-account.png)
+
+Open a terminal on your VM and run these commands one at a time.
+
+```bash
+grep '^PRETTY_NAME=' /etc/os-release
+whoami
+id
+pwd
+getent passwd "$(whoami)"
+echo "$SHELL"
+command -v apt
+```
+
+In `joseph@ubuntu-lab:~$`, the account is **joseph**, the hostname is **ubuntu-lab** and `~` means the home directory. Type only what follows the dollar sign. Your username, groups, release and prompt colours may differ.
+
+### Why did chmod print nothing?
+
+![Ubuntu Bash showing mkdir and chmod returning silently, followed by ls, stat and cat](workplace/accounts/ubuntu-permissions.png)
+
+After `chmod 640 reports/status.txt`, Bash displays the next prompt. Check the result with `ls -l`. Here `-rw-r-----` means the owner can read and write, the group can read and everyone else has no access. The final `ready` is the file content printed by `cat`.
+
+[Try the permissions exercise](workplace/accounts/README.md#make-a-directory-and-verify-its-permissions) · [Compare CentOS Stream](workplace/accounts/README.md#centos-stream-9) · [Compare Red Hat UBI](workplace/accounts/README.md#red-hat-ubi-9)
+
+## Choose your level
+
 | Level | Goal | Modules | Scenarios | Proof of skill |
 |-------|------|---------|-----------|----------------|
 | **L1 Beginner** | Use the command line confidently | 01 to 05, 11 | 1 to 10 | Install a service, create users, schedule a job |
@@ -44,6 +72,28 @@ Pair each stage with the [40-shift calendar](engineering/shifts/README.md). Each
 | Independent operator | Shifts 31 to 40, [Supabase](engineering/supabase.md), [Next.js](engineering/vercel.md) and [migration gates](engineering/migrations.md) | Reconcile data and access, plan an outage and explain exactly when rollback becomes unsafe. |
 
 Each stage is practice. For real operating experience, repeat on separate VMs with monitoring and a peer reviewing the change. Record what you actually ran and never present a simulation as a customer deployment.
+
+## Reading output on a lab machine
+
+These screenshots come from temporary Ubuntu machines. The login is `runner` and the hostname changes between runs. Follow each module's setup first to create its sample data.
+
+### [Ansible inventory](workplace/cases/17.md)
+
+![Ansible inventory graph with web1 under web and db1 under db](workplace/screens/17-03.png)
+
+Read the indentation. The group `web` contains `web1`, while `db` contains `db1`. This lists the configured hosts without contacting them.
+
+### [Docker process identity](workplace/cases/22.md)
+
+![Docker exec reports numeric user and group IDs of 10001](workplace/screens/22-11.png)
+
+The prompt belongs to the host. Docker runs `id` inside the container, where the effective UID is `10001`. Run `id` directly in the host terminal to compare.
+
+### [SQLite ticket queue](workplace/cases/31.md)
+
+![SQLite lists the two open tickets for ops and db in columns](workplace/screens/31-03.png)
+
+The query wraps onto a second line. The result starts with the headings `id`, `team` and `state`. Two tickets are open, one for each team.
 
 ## Certifications that match this path
 - Linux Foundation LFCS (Linux Foundation Certified System Administrator)
